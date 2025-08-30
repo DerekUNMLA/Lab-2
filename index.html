@@ -1,0 +1,824 @@
+<!DOCTYPE html><html lang="en"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; frame-src 'self'; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2 – Scientific Thinking • Tutorial + Practice Quiz + Pre‑Lab</title>
+<style>
+  :root{ --bg:#0b1020; --panel:#141a32; --muted:#9bb0ff; --text:#e9edff; --accent:#6be675; --accent2:#6bd1e6; --warn:#ffb84d; --danger:#ff6666; --ok:#66ffcc; }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif; color:var(--text);
+    background:
+      radial-gradient(1200px 600px at 100% -20%, #1b2450 0%, rgba(27,36,80,0) 60%),
+      radial-gradient(1000px 600px at -10% 120%, #1a2c3f 0%, rgba(26,44,63,0) 60%),
+      var(--bg);
+    line-height:1.5;
+  }
+  header{position:sticky; top:0; z-index:10; background:linear-gradient(180deg, rgba(20,26,50,0.95), rgba(20,26,50,0.75)); backdrop-filter: blur(6px); border-bottom:1px solid rgba(255,255,255,0.08)}
+  .wrap{max-width:1000px; margin:0 auto; padding:0 16px}
+  .nav{display:flex; align-items:center; gap:12px; padding:12px 0; flex-wrap:wrap}
+  .brand{display:flex; gap:10px; align-items:center; font-weight:800}
+  .logo{width:36px; height:36px; border-radius:10px; display:grid; place-items:center; background:conic-gradient(from 200deg, #6be675, #3fca89, #6bd1e6, #9bb0ff, #6be675); color:#00140a; font-weight:900}
+  .spacer{flex:1}
+  .progress{display:flex; gap:10px; align-items:center; min-width:200px}
+  .bar{position:relative; height:8px; flex:1; background:rgba(255,255,255,0.08); border-radius:99px; overflow:hidden}
+  .bar i{position:absolute; inset:0 auto 0 0; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent2))}
+  .pct{color:var(--muted); font-weight:700; font-variant-numeric:tabular-nums}
+  main{padding:24px 0 80px}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:18px; box-shadow:0 10px 40px rgba(0,0,0,0.35)}
+  h1{margin:.2em 0 .4em; font-size:1.7rem}
+  h2{margin:.2em 0 .4em; font-size:1.25rem; color:var(--muted)}
+  h3{margin:.6rem 0 .4rem; font-size:1.1rem}
+  p{margin:.4em 0}
+  ul{margin:.5em 0 .5em 1.2em} li{margin:.25em 0}
+  .pill{display:inline-block; padding:6px 10px; border-radius:999px; font-size:.8rem; background:rgba(107,214,230,0.12); color:var(--muted); border:1px solid rgba(255,255,255,0.08)}
+  .panel{background:var(--panel); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:16px}
+  .cta{display:flex; gap:8px; flex-wrap:wrap}
+  button{-webkit-tap-highlight-color:transparent; appearance:none; border:none; cursor:pointer; background:linear-gradient(180deg, #79f08a, #3fca89); color:#062012; padding:10px 14px; border-radius:12px; font-weight:800; box-shadow:0 6px 18px rgba(121,240,138,.25)}
+  button.secondary{background:linear-gradient(180deg, #6bd1e6, #3ca6c4); color:#06161d; box-shadow:0 6px 18px rgba(107,209,230,.25)}
+  button.ghost{background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.12); box-shadow:none}
+  .screen{display:none}
+  .screen.active{display:block}
+  .navtabs{display:flex; gap:8px; flex-wrap:wrap; margin:.2rem 0 .6rem}
+  .navtabs button{padding:8px 12px; border-radius:10px; font-weight:700; font-size:.95rem; background:rgba(255,255,255,0.04); color:var(--text); border:1px solid rgba(255,255,255,0.08)}
+  .navtabs button.active{background:linear-gradient(180deg, #6be675, #3fca89); color:#072013; border-color:transparent; box-shadow:0 6px 18px rgba(121,240,138,.25)}
+  .slide{display:none; animation:.35s fade ease}
+  .slide.active{display:block}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+  .q{margin:.8rem 0; padding:.6rem .6rem .2rem; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08)}
+  .q h4{margin:0 0 .4rem; font-size:1rem}
+  .choices{display:grid; gap:6px}
+  .choice{display:flex; gap:10px; align-items:flex-start; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.02)}
+  .choice input{margin-top:2px}
+  .feedback{margin:.4rem 0 .1rem; font-weight:700; display:none}
+  .feedback.ok{color:var(--ok)}
+  .feedback.no{color:var(--danger)}
+  .pager{display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:10px}
+  .page-info{color:var(--muted); font-weight:700}
+  .callout{border-left:4px solid var(--accent2); padding:10px 12px; background:rgba(107,209,230,0.08); border-radius:8px; margin:.6em 0}
+  .callout.warn{border-left-color:var(--warn); background:rgba(255,184,77,0.08)}
+  .quiz-controls{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+  footer{color:var(--muted); text-align:center; padding:30px 0 60px}
+  .kbd{border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); border-bottom-width:3px; padding:2px 6px; border-radius:6px; font-weight:700; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+  .celebrate,.encourage{border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:16px; margin-top:14px}
+  .celebrate{background:linear-gradient(180deg, rgba(107,230,117,0.12), rgba(107,209,230,0.12))}
+  .encourage{background:linear-gradient(180deg, rgba(255,184,77,0.12), rgba(255,102,102,0.10))}
+  /* Pre‑Lab + Certificate + Validation */
+  .prelab-field{width:100%; padding:12px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.10); color:var(--text); font-weight:600}
+  .prelab-field::placeholder{color:#cfd6ff}
+  .cert{border:2px solid #fff; border-radius:16px; padding:18px; background:rgba(255,255,255,0.04); margin-top:16px}
+  textarea.prelab-field{min-height:90px; resize:vertical}
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .tip{font-size:.9rem; color:#cfe2ff}
+  .ex{background:rgba(255,255,255,0.03); border:1px dashed rgba(255,255,255,0.15); padding:10px; border-radius:10px}
+  .error-panel{display:none; border-left:4px solid var(--danger); background:rgba(255,102,102,0.10); padding:10px 12px; border-radius:8px; margin:.6em 0; color:#ffd3d3}
+  .error-panel ul{margin:.4em 0 .2em 1.2em}
+  .error-highlight{outline:2px solid var(--danger); outline-offset:2px}
+  @media (max-width:780px){ .two-col{grid-template-columns:1fr} }
+  @media (max-width:420px){h1{font-size:1.35rem}.logo{width:32px; height:32px}.nav{gap:8px}}
+  @media print{
+    header, .cta, .pager, .quiz-controls, .navtabs, .progress, footer, .error-panel { display:none !important; }
+    body{background:#fff; color:#000}
+    .card{box-shadow:none; border:1px solid #000}
+  }
+</style>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.bd4eeeb8e8e02052ee92.js"></script></head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">ST</div>
+          <div>
+            <div>Lab 2 – Scientific Thinking</div>
+            <div class="pill">Biology 1140L • UNM-LA</div>
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <div class="progress" aria-label="Progress">
+          <div class="bar" aria-hidden="true"><i id="progressFill"></i></div>
+          <div class="pct" id="progressPct">0%</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Screen 1: Welcome -->
+    <section id="welcomeScreen" class="screen active">
+      <section class="card">
+        <h1>Welcome to Lab 2: Scientific Thinking</h1>
+        <p>Practice the Scientific Method, craft hypotheses and predictions, understand controls, variables, blinding, and analyze a classic coevolution case. Then complete a Practice Quiz and the required Pre‑Lab.</p>
+        <div class="panel">
+          <h2>What you’ll practice</h2>
+          <ul>
+            <li>Elements of the Scientific Method</li>
+            <li>Observations → Questions → Hypotheses → Predictions</li>
+            <li>Controls, experimental groups, placebo, single‑ vs double‑blind</li>
+            <li>Natural selection and coevolution (orchid–moth)</li>
+            <li>Designing a human study (weight‑loss pill)</li>
+          </ul>
+          <div class="callout"><strong>Tip:</strong> Predictions follow “If [hypothesis], then [what you expect to observe].”</div>
+        </div>
+        <div class="cta" style="margin-top:10px">
+          <button id="startBtn" type="button">Start Tutorial</button>
+          <button class="secondary" id="resumeBtn" type="button" style="display:none">Resume</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Screen 2: Menu + Slides -->
+    <section id="menuScreen" class="screen">
+      <section class="card">
+        <h2>Select a page</h2>
+        <div class="navtabs" id="menuTabs"></div>
+        <div class="pager" style="margin-top:0">
+          <button id="backToWelcome" class="ghost" type="button">← Back to Welcome</button>
+          <span class="pill">Tip: Use ← → keys or tap Next</span>
+          <button id="goToFirst" class="secondary" type="button">Go to Page 1 →</button>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:16px">
+        <div id="slides"></div>
+        <div class="pager">
+          <button id="prevBtn" class="ghost" type="button" disabled="">← Back</button>
+          <div class="page-info" id="pageInfo">Page 1 of 10</div>
+          <button id="nextBtn" type="button">Next →</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Screen 3: Practice Quiz -->
+    <section id="quizScreen" class="screen">
+      <section class="card" style="margin-top:16px">
+        <h2>Practice Quiz: 10 Questions</h2>
+        <p>Score 80% or higher to unlock the Pre‑Lab.</p>
+        <div id="quiz"></div>
+        <div class="quiz-controls">
+          <button id="submitQuiz" type="button">Submit Practice Quiz</button>
+          <button class="ghost" id="retryQuiz" type="button" style="display:none">Retry</button>
+          <span id="quizScore" class="pill" style="display:none"></span>
+        </div>
+
+        <div id="celebration" class="celebrate" style="display:none">
+          <h3>Great work! You’re thinking like a scientist 🔬</h3>
+          <p>You scored 80% or higher. Remember: a single experiment can support a hypothesis, not prove it.</p>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap">
+            <button id="toPrelab" class="secondary" type="button">Continue to Pre‑Lab →</button>
+            <button id="reviewLessons" class="ghost" type="button">Review Lessons</button>
+            <button id="retakeQuiz" class="ghost" type="button">Retake Practice Quiz</button>
+          </div>
+        </div>
+
+        <div id="encouragement" class="encourage" style="display:none">
+          <h3>Keep going—you’ve got this!</h3>
+          <p>Review Scientific Method steps, controls vs experimental groups, and double‑blind with placebo, then try again.</p>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap">
+            <button id="reviewFromEncourage" class="ghost" type="button">Review Lessons</button>
+            <button id="retakeFromEncourage" class="secondary" type="button">Retake Practice Quiz</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Screen 4: Pre‑Lab -->
+    <section id="prelabScreen" class="screen">
+      <section class="card" style="margin-top:16px">
+        <h2>Pre‑Lab: Scientific Thinking (20 pts)</h2>
+        <p>Complete the questions below. After you submit, you’ll see your answers and receive a completion certificate to begin the Lab 2 exercise.</p>
+
+        <div id="prelabError" class="error-panel">
+          <strong>Please complete the following before submitting:</strong>
+          <ul id="errorList"></ul>
+        </div>
+
+        <div class="panel" style="margin-bottom:10px">
+          <div class="two-col">
+            <div>
+              <label>Your Name</label><br>
+              <input id="plName" class="prelab-field" placeholder="First Last" autocomplete="name">
+            </div>
+            <div>
+              <label>Date</label><br>
+              <input id="plDate" class="prelab-field" type="date">
+            </div>
+          </div>
+        </div>
+
+        <form id="prelabForm" novalidate="">
+          <!-- Steps 1–5 -->
+          <div class="q">
+            <h4>1) Elements of the Scientific Method (select best match)</h4>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="q1" value="Make observations and formulate questions"> Make observations and formulate questions</label>
+              <label class="choice"><input type="radio" name="q1" value="Form a hypothesis"> Form a hypothesis</label>
+              <label class="choice"><input type="radio" name="q1" value="Design experiment and make predictions"> Design experiment and make predictions</label>
+              <label class="choice"><input type="radio" name="q1" value="Perform experiment, collect data, repeat"> Perform experiment, collect data, repeat</label>
+              <label class="choice"><input type="radio" name="q1" value="Analyze data and form conclusion"> Analyze data and form conclusion</label>
+            </div>
+          </div>
+
+          <div class="q">
+            <h4>2) Select another step of the Scientific Method</h4>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="q2" value="Make observations and formulate questions"> Make observations and formulate questions</label>
+              <label class="choice"><input type="radio" name="q2" value="Form a hypothesis"> Form a hypothesis</label>
+              <label class="choice"><input type="radio" name="q2" value="Design experiment and make predictions"> Design experiment and make predictions</label>
+              <label class="choice"><input type="radio" name="q2" value="Perform experiment, collect data, repeat"> Perform experiment, collect data, repeat</label>
+              <label class="choice"><input type="radio" name="q2" value="Analyze data and form conclusion"> Analyze data and form conclusion</label>
+            </div>
+          </div>
+
+          <div class="q">
+            <h4>3) Select another step of the Scientific Method</h4>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="q3" value="Make observations and formulate questions"> Make observations and formulate questions</label>
+              <label class="choice"><input type="radio" name="q3" value="Form a hypothesis"> Form a hypothesis</label>
+              <label class="choice"><input type="radio" name="q3" value="Design experiment and make predictions"> Design experiment and make predictions</label>
+              <label class="choice"><input type="radio" name="q3" value="Perform experiment, collect data, repeat"> Perform experiment, collect data, repeat</label>
+              <label class="choice"><input type="radio" name="q3" value="Analyze data and form conclusion"> Analyze data and form conclusion</label>
+            </div>
+          </div>
+
+          <div class="q">
+            <h4>4) Select another step of the Scientific Method</h4>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="q4" value="Make observations and formulate questions"> Make observations and formulate questions</label>
+              <label class="choice"><input type="radio" name="q4" value="Form a hypothesis"> Form a hypothesis</label>
+              <label class="choice"><input type="radio" name="q4" value="Design experiment and make predictions"> Design experiment and make predictions</label>
+              <label class="choice"><input type="radio" name="q4" value="Perform experiment, collect data, repeat"> Perform experiment, collect data, repeat</label>
+              <label class="choice"><input type="radio" name="q4" value="Analyze data and form conclusion"> Analyze data and form conclusion</label>
+            </div>
+          </div>
+
+          <div class="q">
+            <h4>5) Select the remaining step of the Scientific Method</h4>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="q5" value="Make observations and formulate questions"> Make observations and formulate questions</label>
+              <label class="choice"><input type="radio" name="q5" value="Form a hypothesis"> Form a hypothesis</label>
+              <label class="choice"><input type="radio" name="q5" value="Design experiment and make predictions"> Design experiment and make predictions</label>
+              <label class="choice"><input type="radio" name="q5" value="Perform experiment, collect data, repeat"> Perform experiment, collect data, repeat</label>
+              <label class="choice"><input type="radio" name="q5" value="Analyze data and form conclusion"> Analyze data and form conclusion</label>
+            </div>
+          </div>
+
+          <!-- Flashlight -->
+          <div class="q">
+            <h4>6) Flashlight scenario: State one hypothesis and design a simple test</h4>
+            <div class="two-col">
+              <div>
+                <label>Hypothesis</label><br>
+                <textarea class="prelab-field" name="q6_hyp" placeholder="Example: The batteries are dead."></textarea>
+              </div>
+              <div>
+                <label>Experiment plan</label><br>
+                <textarea class="prelab-field" name="q6_exp" placeholder="Example: Replace batteries with new ones and attempt to power on."></textarea>
+              </div>
+            </div>
+            <div style="margin-top:8px">
+              <label>Prediction</label><br>
+              <textarea class="prelab-field" name="q6_pred" placeholder="Format: If [hypothesis], then [what will happen when you do your experiment]."></textarea>
+            </div>
+          </div>
+
+          <!-- Theory -->
+          <div class="q">
+            <h4>7) Name a scientific theory and explain whether it is “proven”</h4>
+            <div class="two-col">
+              <div>
+                <label>Theory</label><br>
+                <input class="prelab-field" name="q7_theory" placeholder="Example: Germ theory of disease">
+              </div>
+              <div>
+                <label>Is it proven? Why or why not?</label><br>
+                <textarea class="prelab-field" name="q7_explain" placeholder="Explain that theories are strongly supported by evidence but never absolutely proven."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Concepts -->
+          <div class="q">
+            <h4>8) Concepts check</h4>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="q8_control" value="Control group = no experimental treatment"> Control group = no experimental treatment</label>
+              <label class="choice"><input type="radio" name="q8_control" value="Control group = receives the treatment"> Control group = receives the treatment</label>
+            </div>
+            <div class="choices" style="margin-top:6px">
+              <label class="choice"><input type="radio" name="q8_blind" value="Blind = at least one party doesn’t know group assignments"> Blind = at least one party doesn’t know group assignments</label>
+              <label class="choice"><input type="radio" name="q8_blind" value="Blind = participants close their eyes"> Blind = participants close their eyes</label>
+            </div>
+            <div class="choices" style="margin-top:6px">
+              <label class="choice"><input type="radio" name="q8_placebo" value="Placebo = fake treatment (e.g., sugar pill)"> Placebo = fake treatment (e.g., sugar pill)</label>
+              <label class="choice"><input type="radio" name="q8_placebo" value="Placebo = higher dose of the real drug"> Placebo = higher dose of the real drug</label>
+            </div>
+          </div>
+
+          <!-- Design study -->
+          <div class="q">
+            <h4>9) Design a double‑blind, placebo‑controlled study for a weight‑loss pill</h4>
+            <div class="two-col">
+              <div>
+                <label>Experimental question</label><br>
+                <input class="prelab-field" name="q9_q" placeholder="Does the new pill increase weight loss compared to placebo over 12 weeks?">
+              </div>
+              <div>
+                <label>Hypothesis</label><br>
+                <input class="prelab-field" name="q9_h" placeholder="Participants taking the pill will lose more weight than placebo.">
+              </div>
+            </div>
+            <div class="two-col" style="margin-top:8px">
+              <div>
+                <label>Placebo treatment</label><br>
+                <textarea class="prelab-field" name="q9_placebo" placeholder="Identical capsule without active ingredient."></textarea>
+              </div>
+              <div>
+                <label>Groups</label><br>
+                <textarea class="prelab-field" name="q9_groups" placeholder="Randomly assign to: Control (placebo) and Experimental (pill); similar baseline BMI/age; equal instructions for diet/activity."></textarea>
+              </div>
+            </div>
+            <div style="margin-top:8px">
+              <label>Prediction (If… then…)</label><br>
+              <textarea class="prelab-field" name="q9_pred" placeholder="If the pill is effective, then mean % weight loss at 12 weeks will be greater in the pill group vs placebo (e.g., ≥3% difference), with blinded assessors."></textarea>
+            </div>
+            <div style="margin-top:8px">
+              <label>How will you ensure double‑blind?</label><br>
+              <textarea class="prelab-field" name="q9_blind" placeholder="Participants and assessors do not know assignments; coded bottles; third party manages randomization; identical capsules."></textarea>
+            </div>
+          </div>
+
+          <div class="quiz-controls">
+            <button type="submit" id="submitPrelab">Submit Pre‑Lab</button>
+            <button type="button" id="resetPrelab" class="ghost">Clear</button>
+          </div>
+        </form>
+
+        <div id="prelabResults" class="panel" style="display:none; margin-top:12px">
+          <h3>Your Pre‑Lab Answers</h3>
+          <ul id="answersList" style="margin-left:1.2em"></ul>
+          <div class="cert">
+            <h3 style="margin-top:0">Certificate of Completion – Scientific Thinking Pre‑Lab</h3>
+            <p><strong>Name:</strong> <span id="certName">—</span></p>
+            <p><strong>Date:</strong> <span id="certDate">—</span></p>
+            <p><strong>Status:</strong> Completed the Lab 2 Scientific Thinking Pre‑Lab and is authorized to begin the Scientific Thinking Lab.</p>
+            <div class="callout warn" style="margin-top:10px">
+              Save your answers and certificate: Right‑click → Print → Save as PDF. Then upload the PDF to Canvas.
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap">
+              <button id="reviewLessonsFromPrelab" class="ghost" type="button">Review Lessons</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      <p>Pro tip: Press <span class="kbd">←</span> and <span class="kbd">→</span> to navigate pages. Your progress is saved in your browser.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Error logging
+    window.addEventListener('error', e => console.error('Script error:', e.message, e.filename, e.lineno, e.colno));
+
+    // Tutorial pages and quiz (same as earlier versions)
+    const PAGE_CONTENT = [
+      { title:"Why Scientific Thinking Matters", html:'<h2>Science is a process, not a set of facts</h2><div class="two-col"><div><p>We gain reliable knowledge by cycling through observation, hypotheses, predictions, tests, and revisions. Good science is transparent and reproducible.</p><ul><li>Ask clear, testable questions.</li><li>Design fair tests with controls and appropriate blinding.</li><li>Draw conclusions supported by data—avoid overreach.</li></ul><div class="callout"><strong>Remember:</strong> One study can <em>support</em> a hypothesis but does not <em>prove</em> it.</div></div><div class="ex"><h3>Everyday example</h3><p>Your phone won’t charge. You hypothesize a faulty cable, predict that a different cable will work, test it, and update your view.</p></div></div><div class="q"><h4>Quick check</h4><div class="choices"><label class="choice"><input type="radio" name="q0" value="b"> Science advances via testable, revisable explanations.</label><label class="choice"><input type="radio" name="q0" value="a"> Science is just memorizing facts.</label></div><div class="feedback" data-for="q0"></div></div>', answer:"b" },
+      { title:"Scientific Method: The Steps", html:'<h2>Core elements</h2><div class="two-col"><div><ol><li>Make observations; formulate a question.</li><li>Form a hypothesis (tentative explanation).</li><li>Design an experiment; make predictions.</li><li>Perform the experiment; collect data; repeat.</li><li>Analyze data; form a conclusion.</li></ol><p class="tip">Replicates (≥3) improve reliability.</p></div><div class="ex"><h3>Fill the blanks</h3><p>o<b>bservations</b>, q<b>uestions</b>, h<b>ypothesis</b>, e<b>xperiment</b>, p<b>redictions</b>, d<b>ata</b>, c<b>onclusion</b>.</p></div></div><div class="q"><h4>Quick check</h4><div class="choices"><label class="choice"><input type="radio" name="q1" value="b"> Hypothesis → leads to predictions that are tested.</label><label class="choice"><input type="radio" name="q1" value="a"> Hypothesis = random guess without testing.</label></div><div class="feedback" data-for="q1"></div></div>', answer:"b" },
+      { title:"Observations → Questions → Hypotheses", html:'<h2>From noticing to explaining</h2><div class="two-col"><div><ul><li><strong>Observations</strong> must be reproducible.</li><li><strong>Questions</strong> focus what you want to understand.</li><li><strong>Hypotheses</strong> provide testable explanations.</li></ul></div><div class="ex"><h3>Flashlight case</h3><p>Observation: Flashlight won’t turn on. Hypotheses: dead batteries, faulty bulb, switch failure, corrosion.</p></div></div><div class="q"><h4>Quick check</h4><div class="choices"><label class="choice"><input type="radio" name="q2" value="b"> Multiple hypotheses should be considered.</label><label class="choice"><input type="radio" name="q2" value="a"> Stop after the first hypothesis.</label></div><div class="feedback" data-for="q2"></div></div>', answer:"b" },
+      { title:"Predictions: If… then…", html:'<h2>Make it specific and testable</h2><div class="two-col"><div><p>Predictions describe exactly what you expect in your experiment <em>if</em> the hypothesis is correct.</p><ul><li>Format: If [hypothesis], then [observable outcome].</li><li>State variables, direction of change, and measurement.</li></ul></div><div class="ex"><h3>Example</h3><p>If batteries are dead, then new batteries will restore light within one attempt.</p></div></div><div class="q"><h4>Quick check</h4><div class="choices"><label class="choice"><input type="radio" name="q3" value="b"> Predictions specify what data you will observe.</label><label class="choice"><input type="radio" name="q3" value="a"> Predictions are vague hopes.</label></div><div class="feedback" data-for="q3"></div></div>', answer:"b" },
+      { title:"Controls and Experimental Groups", html:'<h2>One key difference</h2><div class="two-col"><div><ul><li><strong>Control group</strong>: no experimental treatment (baseline/placebo).</li><li><strong>Experimental group</strong>: receives the treatment.</li><li>Keep other variables the same between groups.</li></ul></div><div class="ex"><h3>Example</h3><p>Pill vs placebo: both groups follow identical diet/activity guidance.</p></div></div><div class="q"><h4>Quick check</h4><div class="choices"><label class="choice"><input type="radio" name="q4" value="b"> Control ≠ treatment; Experimental = treatment.</label><label class="choice"><input type="radio" name="q4" value="a"> Both receive treatment.</label></div><div class="feedback" data-for="q4"></div></div>', answer:"b" },
+      { title:"Blind and Double‑Blind", html:'<h2>Reduce bias</h2><div class="two-col"><div><ul><li><strong>Single‑blind</strong>: at least one group doesn’t know assignments.</li><li><strong>Double‑blind</strong>: participants and assessors are unaware.</li><li><strong>Placebo</strong>: fake treatment for the control group.</li></ul></div><div class="ex"><h3>Why it matters</h3><p>Expectations can influence behavior and measurements; blinding helps keep results unbiased.</p></div></div><div class="q"><h4>Quick check</h4><div class="choices"><label class="choice"><input type="radio" name="q5" value="b"> Double‑blind: participants and assessors are unaware.</label><label class="choice"><input type="radio" name="q5" value="a"> Double‑blind: only the PI knows everything.</label></div><div class="feedback" data-for="q5"></div></div>', answer:"b" },
+      { title:"Natural Selection", html:'<h2>Variation, differential survival, inheritance</h2><div class="two-col"><div><p>Individuals vary; some traits improve survival/reproduction; those traits become more common over generations.</p></div><div class="ex"><h3>Camouflage</h3><p>On dark bark, dark moths are eaten less; over time, dark morphs become more frequent.</p></div></div><div class="q"><h4>Quick check</h4><div class="choices"><label class="choice"><input type="radio" name="q6" value="b"> Traits that confer advantage increase in frequency.</label><label class="choice"><input type="radio" name="q6" value="a"> All traits spread equally.</label></div><div class="feedback" data-for="q6"></div></div>', answer:"b" },
+      { title:"Case Study: Orchid and Moth", html:'<h2>Coevolution in action</h2><div class="two-col"><div><p>Darwin and Wallace predicted a moth with an extraordinarily long proboscis to match the Madagascar orchid’s nectar spur—later discovered, supporting the hypothesis.</p></div><div class="ex"><h3>Key ideas</h3><ul><li>Prediction from theory → later observation confirmed.</li><li>Support accumulates over time; not absolute proof.</li></ul></div></div><div class="q"><h4>Quick check</h4><div class="choices"><label class="choice"><input type="radio" name="q7" value="b"> Discovery of the long‑tongued moth supported the prediction.</label><label class="choice"><input type="radio" name="q7" value="a"> It disproved coevolution.</label></div><div class="feedback" data-for="q7"></div></div>', answer:"b" },
+      { title:"From Support to Theory", html:'<h2>Why “proven” is the wrong word</h2><div class="two-col"><div><p>Multiple, independent studies can strongly support hypotheses; theories integrate many supported hypotheses. They remain open to revision.</p></div><div class="ex"><h3>Example</h3><p>Germ theory: overwhelming support, yet still testable and refinable.</p></div></div><div class="q"><h4>Quick check</h4><div class="choices"><label class="choice"><input type="radio" name="q8" value="b"> Theories are well‑supported frameworks, not absolute proofs.</label><label class="choice"><input type="radio" name="q8" value="a"> One experiment proves a theory forever.</label></div><div class="feedback" data-for="q8"></div></div>', answer:"b" },
+      { title:"You Design: Weight‑Loss Study", html:'<h2>Put it all together</h2><div class="two-col"><div><ul><li>Clear question and hypothesis.</li><li>Randomization, placebo control, double‑blind.</li><li>Define outcomes and duration.</li></ul></div><div class="ex"><h3>Checklist</h3><ul><li>Balanced groups.</li><li>Blinded participants and assessors.</li><li>Pre‑specified prediction and analysis.</li></ul></div></div><div class="q"><h4>Quick check</h4><div class="choices"><label class="choice"><input type="radio" name="q9" value="b"> Include placebo and double‑blind to reduce bias.</label><label class="choice"><input type="radio" name="q9" value="a"> Skip controls to save time.</label></div><div class="feedback" data-for="q9"></div></div>', answer:"b" }
+    ];
+
+    const QUIZ = [
+      { q:"Best statement of the Scientific Method flow:", choices:["Hypothesis → Conclusion → Observation → Experiment","Observation → Hypothesis → Prediction → Experiment → Analysis/Conclusion","Prediction → Observation → Experiment → Hypothesis → Conclusion","Conclusion → Experiment → Hypothesis → Observation"], a:1 },
+      { q:"A hypothesis is:", choices:["A proven fact","A tentative, testable explanation","A random guess","A summary of past results only"], a:1 },
+      { q:"A prediction should:", choices:["Be vague to avoid being wrong","State exactly what you expect to observe if the hypothesis is correct","Repeat the hypothesis verbatim","Describe unrelated variables"], a:1 },
+      { q:"Control vs. experimental group:", choices:["Both get identical treatments","Control receives placebo or baseline; experimental gets treatment","Control gets higher dose; experimental gets lower dose","Neither is necessary"], a:1 },
+      { q:"Single‑blind means:", choices:["Participants and assessors know group assignments","At least one party does not know assignments","Only the PI is blinded","Everyone is blinded including the statistician and IRB"], a:1 },
+      { q:"Double‑blind is most important when:", choices:["Outcomes involve human behavior or assessment","Only bench chemistry is done","There is only one subject","No placebo is used"], a:0 },
+      { q:"Placebo is:", choices:["The active treatment","A fake treatment given to the control group","The randomization method","A type of bias"], a:1 },
+      { q:"Natural selection best described as:", choices:["Random changes that never affect fitness","Traits that improve survival/reproduction increase in frequency","All traits spread at equal rates","Individuals evolve their traits by choice"], a:1 },
+      { q:"The orchid–moth case shows that:", choices:["Predictions from theory can be supported by later discovery","Theories are proven permanently by one observation","Coevolution is impossible","Blinding isn’t needed in field biology"], a:0 },
+      { q:"Which is accurate about scientific theories?", choices:["They are guesses awaiting data","They are comprehensive explanations strongly supported by evidence and still testable","They cannot change","They are opinions"], a:1 }
+    ];
+
+    const state = {
+      current: 0, answers: {}, quizAnswers: Array(QUIZ.length).fill(null), quizPassed: false,
+      prelab: { name:'', date:'', q1:null,q2:null,q3:null,q4:null,q5:null, q6_hyp:'', q6_exp:'', q6_pred:'', q7_theory:'', q7_explain:'', q8_control:null, q8_blind:null, q8_placebo:null, q9_q:'', q9_h:'', q9_placebo:'', q9_groups:'', q9_pred:'', q9_blind:'' }
+    };
+
+    // DOM
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const menuScreen = document.getElementById('menuScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const prelabScreen = document.getElementById('prelabScreen');
+
+    const menuTabs = document.getElementById('menuTabs');
+    const slidesEl = document.getElementById('slides');
+    const startBtn = document.getElementById('startBtn');
+    const resumeBtn = document.getElementById('resumeBtn');
+    const backToWelcomeBtn = document.getElementById('backToWelcome');
+    const goToFirstBtn = document.getElementById('goToFirst');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageInfo = document.getElementById('pageInfo');
+    const progressFill = document.getElementById('progressFill');
+    const progressPct = document.getElementById('progressPct');
+
+    const quizEl = document.getElementById('quiz');
+    const submitQuizBtn = document.getElementById('submitQuiz');
+    const retryQuizBtn = document.getElementById('retryQuiz');
+    const quizScoreEl = document.getElementById('quizScore');
+    const celebration = document.getElementById('celebration');
+    const encouragement = document.getElementById('encouragement');
+    const reviewLessonsBtn = document.getElementById('reviewLessons');
+    const retakeQuizBtn = document.getElementById('retakeQuiz');
+    const reviewFromEncourageBtn = document.getElementById('reviewFromEncourage');
+    const retakeFromEncourageBtn = document.getElementById('retakeFromEncourage');
+    const toPrelabBtn = document.getElementById('toPrelab');
+
+    // Pre‑Lab DOM
+    const prelabForm = document.getElementById('prelabForm');
+    const plName = document.getElementById('plName');
+    const plDate = document.getElementById('plDate');
+    const resetPrelabBtn = document.getElementById('resetPrelab');
+    const prelabResults = document.getElementById('prelabResults');
+    const answersList = document.getElementById('answersList');
+    const certName = document.getElementById('certName');
+    const certDate = document.getElementById('certDate');
+    const errorPanel = document.getElementById('prelabError');
+    const errorList = document.getElementById('errorList');
+    const reviewLessonsFromPrelabBtn = document.getElementById('reviewLessonsFromPrelab');
+
+    // Helpers
+    function showScreen(which){
+      [welcomeScreen, menuScreen, quizScreen, prelabScreen].forEach(s=> s && s.classList.remove('active'));
+      if(which) which.classList.add('active');
+      window.scrollTo({ top:0, behavior:'smooth' });
+    }
+    function buildMenu(){
+      menuTabs.innerHTML = '';
+      PAGE_CONTENT.forEach((p, idx)=>{
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = (idx+1)+'. '+p.title;
+        b.addEventListener('click', ()=> goTo(idx));
+        menuTabs.appendChild(b);
+      });
+    }
+    function buildSlides(){
+      slidesEl.innerHTML = '';
+      PAGE_CONTENT.forEach((p, idx)=>{
+        const s = document.createElement('div');
+        s.className = 'slide';
+        s.dataset.index = String(idx);
+        s.innerHTML = p.html;
+        slidesEl.appendChild(s);
+      });
+      wireQuickChecks();
+      updateActive();
+    }
+    function wireQuickChecks(){
+      PAGE_CONTENT.forEach((p, i)=>{
+        const name = 'q'+i;
+        const inputs = slidesEl.querySelectorAll('input[name="'+name+'"]');
+        inputs.forEach(inp=>{
+          inp.addEventListener('change', ()=>{
+            state.answers[name] = inp.value;
+            const fb = slidesEl.querySelector('.feedback[data-for="'+name+'"]');
+            if(fb){
+              fb.style.display = 'block';
+              if(inp.value === p.answer){
+                fb.textContent = 'Correct! ✔';
+                fb.className = 'feedback ok';
+                setTimeout(()=>{
+                  if(i < PAGE_CONTENT.length-1) goTo(i+1);
+                  else goToPracticeQuiz();
+                  updateProgress();
+                }, 450);
+              } else {
+                fb.textContent = 'Try again.';
+                fb.className = 'feedback no';
+              }
+            }
+            updateProgress();
+          });
+        });
+      });
+    }
+    function goTo(idx){
+      state.current = Math.max(0, Math.min(PAGE_CONTENT.length-1, idx));
+      updateActive();
+    }
+    function updateActive(){
+      const slides = Array.from(slidesEl.children);
+      slides.forEach((el, i)=> el.classList.toggle('active', i === state.current));
+      const tabs = Array.from(menuTabs.children);
+      tabs.forEach((b, i)=> b.classList.toggle('active', i === state.current));
+      prevBtn.disabled = state.current === 0;
+      pageInfo.textContent = 'Page ' + (state.current + 1) + ' of ' + PAGE_CONTENT.length;
+      updateProgress();
+      resumeBtn.style.display = (state.current>0 || Object.keys(state.answers).length>0) ? 'inline-flex' : 'none';
+    }
+    function updateProgress(){
+      let correct = 0;
+      for(let i=0;i<PAGE_CONTENT.length;i++){
+        if(state.answers['q'+i] === PAGE_CONTENT[i].answer) correct++;
+      }
+      const pct = Math.round(100 * correct / PAGE_CONTENT.length);
+      progressFill.style.width = pct + '%';
+      progressPct.textContent = pct + '%';
+    }
+    function buildQuiz(){
+      quizEl.innerHTML = '';
+      QUIZ.forEach((item, idx)=>{
+        const q = document.createElement('div');
+        q.className = 'q';
+        const h = document.createElement('h4');
+        h.textContent = (idx+1)+') '+item.q;
+        q.appendChild(h);
+        const choices = document.createElement('div');
+        choices.className = 'choices';
+        item.choices.forEach((c, ci)=>{
+          const label = document.createElement('label');
+          label.className = 'choice';
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'quiz-'+idx;
+          input.value = String(ci);
+          input.addEventListener('change', ()=>{ state.quizAnswers[idx] = ci; });
+          const span = document.createElement('span');
+          span.textContent = c;
+          label.appendChild(input); label.appendChild(span);
+          choices.appendChild(label);
+        });
+        q.appendChild(choices);
+        quizEl.appendChild(q);
+      });
+    }
+    function goToPracticeQuiz(){
+      if(!quizEl.children.length) buildQuiz();
+      showScreen(quizScreen);
+    }
+
+    // Start/Resume
+    startBtn.addEventListener('click', ()=>{
+      buildMenu();
+      buildSlides();
+      showScreen(menuScreen);
+      goTo(0);
+    });
+    resumeBtn.addEventListener('click', ()=>{
+      buildMenu();
+      buildSlides();
+      showScreen(menuScreen);
+      updateActive();
+    });
+    backToWelcomeBtn.addEventListener('click', ()=> showScreen(welcomeScreen));
+    goToFirstBtn.addEventListener('click', ()=>{ showScreen(menuScreen); goTo(0); });
+
+    nextBtn.addEventListener('click', ()=>{
+      if(state.current >= PAGE_CONTENT.length - 1) goToPracticeQuiz();
+      else goTo(state.current+1);
+    });
+    prevBtn.addEventListener('click', ()=> goTo(state.current-1));
+
+    // Quiz actions
+    submitQuizBtn.addEventListener('click', ()=>{
+      let correct = 0, answered = 0;
+      for(let i=0;i<QUIZ.length;i++){
+        const sel = state.quizAnswers[i];
+        if(sel !== undefined && sel !== null){ answered++; }
+        if(sel === QUIZ[i].a){ correct++; }
+      }
+      const pct = Math.round(100 * correct / QUIZ.length);
+      quizScoreEl.textContent = 'Score: '+correct+'/'+QUIZ.length+' ('+pct+'%)';
+      quizScoreEl.style.display = 'inline-flex';
+      retryQuizBtn.style.display = 'inline-flex';
+      const passed = pct >= 80;
+      state.quizPassed = passed;
+      celebration.style.display = passed ? 'block' : 'none';
+      encouragement.style.display = passed ? 'none' : 'block';
+      if(answered < QUIZ.length){
+        alert('You answered '+answered+'/'+QUIZ.length+'. Please complete all questions for best results.');
+      }
+    });
+
+    retryQuizBtn.addEventListener('click', ()=>{
+      if(!confirm('Clear your Practice Quiz answers and try again?')) return;
+      state.quizAnswers = Array(QUIZ.length).fill(null);
+      quizScoreEl.style.display = 'none';
+      celebration.style.display = 'none';
+      encouragement.style.display = 'none';
+      retryQuizBtn.style.display = 'none';
+      buildQuiz();
+      window.scrollTo({ top:0, behavior:'smooth' });
+    });
+
+    if(toPrelabBtn){
+      toPrelabBtn.addEventListener('click', ()=>{
+        if(state.quizPassed) showScreen(prelabScreen);
+        else alert('Please score 80%+ on the Practice Quiz to unlock the Pre‑Lab.');
+      });
+    }
+    if(reviewLessonsBtn) reviewLessonsBtn.addEventListener('click', ()=> showScreen(menuScreen));
+    if(retakeQuizBtn){
+      retakeQuizBtn.addEventListener('click', ()=>{
+        state.quizAnswers = Array(QUIZ.length).fill(null);
+        celebration.style.display = 'none';
+        encouragement.style.display = 'none';
+        quizScoreEl.style.display = 'none';
+        retryQuizBtn.style.display = 'none';
+        buildQuiz();
+        window.scrollTo({ top:0, behavior:'smooth' });
+      });
+    }
+    if(reviewFromEncourageBtn) reviewFromEncourageBtn.addEventListener('click', ()=> showScreen(menuScreen));
+    if(retakeFromEncourageBtn){
+      retakeFromEncourageBtn.addEventListener('click', ()=>{
+        state.quizAnswers = Array(QUIZ.length).fill(null);
+        encouragement.style.display = 'none';
+        quizScoreEl.style.display = 'none';
+        retryQuizBtn.style.display = 'none';
+        buildQuiz();
+        window.scrollTo({ top:0, behavior:'smooth' });
+      });
+    }
+
+    // Pre‑Lab binding
+    function hydratePrelabInputs(){
+      plName.value = state.prelab.name || '';
+      plDate.value = state.prelab.date || '';
+    }
+    plName.addEventListener('input', ()=> state.prelab.name = plName.value);
+    plDate.addEventListener('change', ()=> state.prelab.date = plDate.value);
+
+    prelabForm.addEventListener('input', (e)=>{
+      const t = e.target;
+      if(!t.name) return;
+      state.prelab[t.name] = t.value;
+      // Remove highlight on input
+      t.classList.remove('error-highlight');
+      if(t.type === 'radio'){
+        // Remove highlight from radio group container
+        const group = t.closest('.choices');
+        if(group) group.classList.remove('error-highlight');
+      }
+    });
+
+    // Validation utility
+    function validatePrelab(){
+      const missing = [];
+      // Clear previous highlights
+      prelabForm.querySelectorAll('.error-highlight').forEach(el=> el.classList.remove('error-highlight'));
+
+      const req = (ok, label, selectorToHighlight) => {
+        if(!ok){
+          missing.push(label);
+          const el = prelabForm.querySelector(selectorToHighlight);
+          if(el) el.classList.add('error-highlight');
+        }
+      };
+
+      req(!!state.prelab.name?.trim(), 'Name', '#plName');
+      req(!!state.prelab.date, 'Date', '#plDate');
+
+      for(let i=1;i<=5;i++){
+        const val = state.prelab['q'+i];
+        req(!!val, 'Q'+i, '.q:nth-of-type('+ (i) +') .choices');
+      }
+
+      req(!!state.prelab.q6_hyp, 'Q6 Hypothesis', '[name="q6_hyp"]');
+      req(!!state.prelab.q6_exp, 'Q6 Experiment', '[name="q6_exp"]');
+      req(!!state.prelab.q6_pred, 'Q6 Prediction', '[name="q6_pred"]');
+
+      req(!!state.prelab.q7_theory, 'Q7 Theory', '[name="q7_theory"]');
+      req(!!state.prelab.q7_explain, 'Q7 Explanation', '[name="q7_explain"]');
+
+      req(!!state.prelab.q8_control, 'Q8 Control', 'input[name="q8_control"]');
+      req(!!state.prelab.q8_blind, 'Q8 Blind', 'input[name="q8_blind"]');
+      req(!!state.prelab.q8_placebo, 'Q8 Placebo', 'input[name="q8_placebo"]');
+
+      req(!!state.prelab.q9_q, 'Q9 Question', '[name="q9_q"]');
+      req(!!state.prelab.q9_h, 'Q9 Hypothesis', '[name="q9_h"]');
+      req(!!state.prelab.q9_placebo, 'Q9 Placebo', '[name="q9_placebo"]');
+      req(!!state.prelab.q9_groups, 'Q9 Groups', '[name="q9_groups"]');
+      req(!!state.prelab.q9_pred, 'Q9 Prediction', '[name="q9_pred"]');
+      req(!!state.prelab.q9_blind, 'Q9 Double‑blind', '[name="q9_blind"]');
+
+      return missing;
+    }
+
+    function showValidationErrors(missing){
+      errorList.innerHTML = '';
+      missing.forEach(m=>{
+        const li = document.createElement('li');
+        li.textContent = m;
+        errorList.appendChild(li);
+      });
+      errorPanel.style.display = 'block';
+
+      // Focus the first missing field
+      const first = errorList.firstChild?.textContent || null;
+      if(first){
+        const map = {
+          'Name':'#plName', 'Date':'#plDate',
+          'Q1':'.q:nth-of-type(1) .choices input', 'Q2':'.q:nth-of-type(2) .choices input', 'Q3':'.q:nth-of-type(3) .choices input',
+          'Q4':'.q:nth-of-type(4) .choices input', 'Q5':'.q:nth-of-type(5) .choices input',
+          'Q6 Hypothesis':'[name="q6_hyp"]', 'Q6 Experiment':'[name="q6_exp"]', 'Q6 Prediction':'[name="q6_pred"]',
+          'Q7 Theory':'[name="q7_theory"]', 'Q7 Explanation':'[name="q7_explain"]',
+          'Q8 Control':'input[name="q8_control"]', 'Q8 Blind':'input[name="q8_blind"]', 'Q8 Placebo':'input[name="q8_placebo"]',
+          'Q9 Question':'[name="q9_q"]', 'Q9 Hypothesis':'[name="q9_h"]', 'Q9 Placebo':'[name="q9_placebo"]',
+          'Q9 Groups':'[name="q9_groups"]', 'Q9 Prediction':'[name="q9_pred"]', 'Q9 Double‑blind':'[name="q9_blind"]'
+        };
+        const sel = map[first];
+        const el = sel ? document.querySelector(sel) : null;
+        if(el && typeof el.focus === 'function') el.focus();
+        // Scroll to error panel to ensure visibility
+        errorPanel.scrollIntoView({ behavior:'smooth', block:'center' });
+      }
+    }
+
+    prelabForm.addEventListener('submit', (e)=>{
+      e.preventDefault(); // do not reload
+      // Hide previous errors
+      errorPanel.style.display = 'none';
+      errorList.innerHTML = '';
+
+      const missing = validatePrelab();
+      if(missing.length){
+        showValidationErrors(missing);
+        return; // block submission until complete
+      }
+
+      // Render answers
+      answersList.innerHTML = '';
+      function add(label, val){ const li=document.createElement('li'); li.innerHTML = '<strong>'+label+':</strong> '+(val||'—'); answersList.appendChild(li); }
+      add('Q1 Step', state.prelab.q1);
+      add('Q2 Step', state.prelab.q2);
+      add('Q3 Step', state.prelab.q3);
+      add('Q4 Step', state.prelab.q4);
+      add('Q5 Step', state.prelab.q5);
+      add('Q6 Hypothesis', state.prelab.q6_hyp);
+      add('Q6 Experiment', state.prelab.q6_exp);
+      add('Q6 Prediction', state.prelab.q6_pred);
+      add('Q7 Theory', state.prelab.q7_theory);
+      add('Q7 Proven?', state.prelab.q7_explain);
+      add('Q8 Control', state.prelab.q8_control);
+      add('Q8 Blind', state.prelab.q8_blind);
+      add('Q8 Placebo', state.prelab.q8_placebo);
+      add('Q9 Question', state.prelab.q9_q);
+      add('Q9 Hypothesis', state.prelab.q9_h);
+      add('Q9 Placebo', state.prelab.q9_placebo);
+      add('Q9 Groups', state.prelab.q9_groups);
+      add('Q9 Prediction', state.prelab.q9_pred);
+      add('Q9 Double‑blind', state.prelab.q9_blind);
+
+      certName.textContent = state.prelab.name || '—';
+      certDate.textContent = state.prelab.date || '—';
+      prelabResults.style.display = 'block';
+
+      // Scroll to results
+      prelabResults.scrollIntoView({ behavior:'smooth', block:'start' });
+      alert('Pre‑Lab complete! Right‑click → Print → Save as PDF, then upload your PDF (answers + certificate) to Canvas.');
+    });
+
+    resetPrelabBtn.addEventListener('click', ()=>{
+      // Clear state and UI
+      state.prelab = { name:'', date:'', q1:null,q2:null,q3:null,q4:null,q5:null, q6_hyp:'', q6_exp:'', q6_pred:'', q7_theory:'', q7_explain:'', q8_control:null, q8_blind:null, q8_placebo:null, q9_q:'', q9_h:'', q9_placebo:'', q9_groups:'', q9_pred:'', q9_blind:'' };
+      prelabForm.reset();
+      hydratePrelabInputs();
+      prelabResults.style.display = 'none';
+      // Clear errors and highlights
+      errorPanel.style.display = 'none';
+      errorList.innerHTML = '';
+      prelabForm.querySelectorAll('.error-highlight').forEach(el=> el.classList.remove('error-highlight'));
+      // Scroll to top of form for clarity
+      prelabForm.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+
+    // Init
+    function init(){
+      buildMenu();
+      buildSlides();
+      buildQuiz();
+      updateProgress();
+      hydratePrelabInputs();
+      resumeBtn.style.display = (state.current>0 || Object.keys(state.answers).length>0) ? 'inline-flex' : 'none';
+    }
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+
+
+</body></html>
